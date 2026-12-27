@@ -52,12 +52,12 @@ footer{border-top:1px solid #c7bdaf;padding-top:22px}
 <h1>Personal projects</h1>
 <p class="intro">I spent years tracing faults in electrical systems. I’m now learning to follow a request from a phone to a server and back, deploy a web app and run virtual machines at home.</p>
 <p>I used AI coding tools to build both apps. I defined the features, tested them on my devices and used the results to guide changes. The examples below are interactive models with fictional data. They run entirely in your browser.</p>
-<nav aria-label="Projects"><a href="#entre-nous">Entre Nous</a><a href="#pupitre-mj">Pupitre MJ</a><a href="#home-lab">Home lab</a></nav>
+<nav aria-label="Projects"><a href="#entre-nous">A Listening Ear</a><a href="#pupitre-mj">Game Master’s Desk</a><a href="#home-lab">Home lab</a></nav>
 <article id="entre-nous">
 <div><div class="label">01 / Mobile messaging</div>
-<h2>Entre Nous</h2>
+<h2>A Listening Ear</h2>
 <p class="tech">React Native · Expo · Supabase · PostgreSQL</p>
-<p>I wanted to give men a way to ask for a listening ear without sharing their real name. I started with a simple question. Could two people exchange messages anonymously and know when someone replied?</p>
+<p>I wanted to give men a way to ask for a listening ear without sharing their real name. Could two people exchange messages anonymously and know when someone replied?</p>
 <p>I tested messaging between two accounts, then sent a message from my iPhone and saw the notification arrive on an Android phone. On an Android emulator, I also checked that tapping an alert opened the right conversation.</p>
 <p><b>What I learnt</b><br>Saving a message, delivering a notification and opening the right thread are three separate checks. A successful database write only tells me about the first one.</p></div>
 <figure><figcaption class="label">Notification flow · Simulation</figcaption>
@@ -71,10 +71,10 @@ footer{border-top:1px solid #c7bdaf;padding-top:22px}
 </figure></article>
 <article id="pupitre-mj">
 <div><div class="label">02 / Web deployment</div>
-<h2>Pupitre MJ</h2>
+<h2>Game Master’s Desk</h2>
 <p class="tech">HTML · CSS · JavaScript · Cloudflare Workers</p>
 <p>When I run a tabletop game for my family, I need to keep the story moving while tracking whose turn it is and how each character is doing. I designed a game master’s dashboard for my iPad to keep that information together.</p>
-<p>I deployed the web app to Cloudflare Workers from my Mac and tested it in Safari on the iPad. During one update, the iPad showed a blank page. That made the difference between publishing a release and checking it on the device I actually use very clear.</p>
+<p>I deployed the web app to Cloudflare Workers from my Mac and tested it in Safari on the iPad. During one update, the iPad showed a blank page. That’s why my final check is on the tablet itself.</p>
 <p><b>My release check</b><br>Open the dashboard on the tablet, start an encounter, change a character’s health and check the turn order.</p></div>
 <figure><figcaption class="label">Turn tracker · Interactive example</figcaption>
 <div id="party"></div>
