@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en-NZ">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#f1ede5">
+<title>Personal projects | Johan Grillon</title>
+<link rel="icon" href="assets/favicon.svg">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1ede5;color:#393632;font:16px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+main{width:min(92%,920px);margin:auto;padding:24px 0}
+a{color:inherit;text-underline-offset:4px}
+header,footer,nav,.controls{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+header,footer{padding:10px 0 22px}
+header{border-image:linear-gradient(90deg,#6d8290 33.33%,#d9d1c0 33.33% 66.66%,#a66c5d 66.66%) 1;border-bottom:3px solid}
+header b{font:22px Georgia,serif}
+h1,h2{font:normal clamp(39px,7vw,64px)/1.06 Georgia,serif;letter-spacing:-.04em;margin:34px 0 16px}
+h2{font-size:clamp(34px,5vw,46px);margin:10px 0}
+p{margin:0 0 15px} .intro{max-width:68ch;font-size:18px}
+nav{justify-content:flex-start;padding:10px 0 30px}
+nav a,button{font-weight:500;line-height:1.3;font-family:inherit;font-size:15px;border:1px solid #928474;border-radius:9px;padding:11px 14px;min-height:44px;text-decoration:none;background:none;cursor:pointer;color:inherit}
+nav a:hover,button:hover{background:#e4ddd1}
+:focus-visible{outline:3px solid #245a74;outline-offset:3px}
+article{display:grid;grid-template-columns:1.1fr 1fr;gap:6%;align-items:center;border-top:1px solid #c7bdaf;padding:38px 0;--accent:#385c6c;--wash:#e3e9e9}
+#pupitre-mj{--accent:#854937;--wash:#eee1d9}
+#home-lab{--accent:#4b6049;--wash:#e2e7dc}
+.label{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+.tech{color:var(--accent);font-size:14px;font-weight:600;margin-bottom:18px}
+figure{margin:0;border-radius:16px;padding:22px;background:var(--wash);color:#302f2b}
+figcaption{margin-bottom:16px}
+small{font-size:14px;display:block;color:#565149;line-height:1.5}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 12px;background:#fffaf3;border-radius:8px;margin:5px 0;font-size:15px}
+.row strong{color:var(--accent)}
+.row.active{outline:2px solid var(--accent)}
+.path{font-size:14px;text-align:center;line-height:1.4;color:var(--accent);margin:9px 0}
+.controls{margin:18px 0 12px}
+.run{background:var(--accent);color:white;border-color:transparent;font-weight:600}
+.run:hover{background:#393632}
+.result{font-size:15px;margin:0;min-height:3.2em}
+details{border-top:1px solid #c7bdaf;padding:10px 0}
+summary{cursor:pointer;font-weight:600;padding:10px 0}
+footer{border-top:1px solid #c7bdaf;padding-top:22px}
+@media(max-width:760px){main{width:88%}article{display:block;padding:28px 0}figure{margin-top:18px;padding:17px}nav{gap:6px}nav a{font-size:14px;padding:10px}header b{font-size:19px}header a{font-size:14px}}
+@media print{article{break-inside:avoid}nav,.controls{display:none}}
+</style>
+</head>
+<body>
+<main>
+<header><b>Johan Grillon</b><a href="./">← Contact card</a></header>
+<h1>Personal projects</h1>
+<p class="intro">I spent years tracing faults in electrical systems. I’m now learning to follow a request from a phone to a server and back, deploy a web app and run virtual machines at home.</p>
+<p>I used AI coding tools to build both apps. I defined the features, tested them on my devices and used the results to guide changes. The examples below are interactive models with fictional data. They run entirely in your browser.</p>
+<nav aria-label="Projects"><a href="#entre-nous">Entre Nous</a><a href="#pupitre-mj">Pupitre MJ</a><a href="#home-lab">Home lab</a></nav>
+<article id="entre-nous">
+<div><div class="label">01 / Mobile messaging</div>
+<h2>Entre Nous</h2>
+<p class="tech">React Native · Expo · Supabase · PostgreSQL</p>
+<p>I wanted to give men a way to ask for a listening ear without sharing their real name. I started with a simple question. Could two people exchange messages anonymously and know when someone replied?</p>
+<p>I tested messaging between two accounts, then sent a message from my iPhone and saw the notification arrive on an Android phone. On an Android emulator, I also checked that tapping an alert opened the right conversation.</p>
+<p><b>What I learnt</b><br>Saving a message, delivering a notification and opening the right thread are three separate checks. A successful database write only tells me about the first one.</p></div>
+<figure><figcaption class="label">Notification flow · Simulation</figcaption>
+<div class="row"><b>iPhone</b><span>Send a reply</span></div>
+<div class="path">↓</div>
+<div class="row"><b>Supabase</b><strong id="db">Waiting</strong></div>
+<div class="path">↓ Expo push notification ↓</div>
+<div class="row"><b>Android</b><strong id="phone">No alert</strong></div>
+<div class="controls"><button class="run" id="send">Send test reply</button><button id="clear">Reset</button></div>
+<p class="result" id="status" aria-live="polite">Follow a reply through the system, one step at a time.</p>
+</figure></article>
+<article id="pupitre-mj">
+<div><div class="label">02 / Web deployment</div>
+<h2>Pupitre MJ</h2>
+<p class="tech">HTML · CSS · JavaScript · Cloudflare Workers</p>
+<p>When I run a tabletop game for my family, I need to keep the story moving while tracking whose turn it is and how each character is doing. I designed a game master’s dashboard for my iPad to keep that information together.</p>
+<p>I deployed the web app to Cloudflare Workers from my Mac and tested it in Safari on the iPad. During one update, the iPad showed a blank page. That made the difference between publishing a release and checking it on the device I actually use very clear.</p>
+<p><b>My release check</b><br>Open the dashboard on the tablet, start an encounter, change a character’s health and check the turn order.</p></div>
+<figure><figcaption class="label">Turn tracker · Interactive example</figcaption>
+<div id="party"></div>
+<div class="controls"><button class="run" id="next">Next turn</button><button id="damage">−1 HP</button><button id="reset">Reset</button></div>
+<p class="result" aria-live="polite" id="round"></p>
+<small>HP means health points. Changes apply to the active character and disappear on reload.</small>
+</figure></article>
+<article id="home-lab">
+<div><div class="label">03 / Systems &amp; virtualisation</div>
+<h2>Home lab</h2>
+<p class="tech">Linux Mint · VMware · Kali Linux · Obsidian</p>
+<p>I gave a 2011 iMac a second life as a Linux Mint workstation. I set up Deskflow to share a keyboard and mouse between computers and Syncthing to keep files in sync.</p>
+<p>For security practice, I installed VMware and created two virtual machines. That lets me revisit guided exercises in my own lab and compare what I see with my training notes.</p>
+<p><b>How I document a test</b><br>I record commands, troubleshooting steps and results in Obsidian so I can repeat an exercise and see what changed.</p></div>
+<figure><figcaption class="label">My lab setup · Two projects</figcaption>
+<b>Physical workstation</b>
+<div class="row"><b>2011 iMac</b><strong>Linux Mint</strong></div>
+<small>Deskflow for input sharing<br>Syncthing for file synchronisation</small>
+<hr style="border:0;border-top:1px solid #b9c2b2;margin:20px 0">
+<b>VMware practice environment</b>
+<div class="row"><b>Kali Linux</b><span>Practice VM</span></div>
+<div class="row"><b>Metasploitable 2</b><span>Training target</span></div>
+<small>Two virtual machines for personal lab exercises.</small></figure>
+</article>
+<footer><a href="./">← Back to my contact card</a><a href="mailto:grillon.johan@gmail.com">Email Johan</a></footer>
+</main>
+<script>
+const el = id => document.getElementById(id);
+let step = 0;
+function flow(n) {
+  step = n;
+  el('db').textContent = n ? 'Reply stored' : 'Waiting';
+  el('phone').textContent = ['No alert','No alert','New reply','Thread 07'][n];
+  el('send').textContent = ['Send test reply','Deliver alert','Open alert','Run again'][n];
+  el('status').textContent = ['Follow a reply through the system, one step at a time.','The message is stored. Delivery has yet to be confirmed.','The phone received an alert. Which conversation will it open?','Thread 07 opened. It matches the conversation that received the reply.'][n];
+}
+el('send').onclick = () => flow(step === 3 ? 1 : step + 1);
+el('clear').onclick = () => flow(0);
+const names = ['Rowan','Ash','Willow'];
+let hp, turn;
+function show() {
+  const active = turn % names.length;
+  el('party').replaceChildren(...names.map((name,i) => {
+    const row = document.createElement('div');
+    row.className = i === active ? 'row active' : 'row';
+    const label = document.createElement('b'), health = document.createElement('strong');
+    label.textContent = (i === active ? '→ ' : '') + name;
+    health.textContent = hp[i] + ' HP';
+    row.append(label,health);
+    return row;
+  }));
+  el('round').textContent = 'Round ' + (Math.floor(turn/3)+1) + ' · ' + names[active] + ' has ' + hp[active] + ' HP.';
+  el('damage').disabled = !hp[active];
+}
+function resetParty() { hp = [14,12,18]; turn = 0; show(); }
+el('reset').onclick = resetParty;
+el('next').onclick = () => { turn++; show(); };
+el('damage').onclick = () => { if(hp[turn%3]) hp[turn%3]--; show(); };
+resetParty();
+</script>
+</body></html>
